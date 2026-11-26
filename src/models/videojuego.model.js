@@ -34,7 +34,7 @@ const videojuegoSchema = new Schema(
     },
     propietario: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: "User", // REFERENCIA a User (se rellena con populate)
       required: true,
     },
     notas: {
