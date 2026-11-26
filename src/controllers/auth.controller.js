@@ -65,4 +65,15 @@ const login = async (req, res) => {
     res.json({ data: { token, user } });
 };
 
-export default { register, login };
+/**
+ * Devuelve la lista de usuarios. GET /api/auth/users
+ *
+ * @param {Object} req - La petición de Express
+ * @param {Object} res - 200 con la lista de usuarios
+ */
+const getUsers = async (req, res) => {
+    const users = await UserModel.find();
+    res.json({ data: users });
+};
+
+export default { register, login, getUsers };
