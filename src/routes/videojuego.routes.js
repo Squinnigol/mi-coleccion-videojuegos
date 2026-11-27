@@ -13,5 +13,6 @@ videojuegoRouter.delete("/:id", isAuthenticated, videojuegoController.remove);
 
 // Notas
 videojuegoRouter.post("/:id/notas", isAuthenticated, notaController.create);
+videojuegoRouter.delete("/:id/notas/:notaId", isAuthenticated, notaController.remove);
 
 export default videojuegoRouter;
