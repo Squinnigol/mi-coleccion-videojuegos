@@ -29,6 +29,17 @@ cp .env.example .env
 Edita el archivo `.env` y sustituye `JWT_SECRET` por una cadena larga y
 aleatoria. No publiques el archivo `.env`: contiene la configuración privada.
 
+## Variables de entorno
+
+El archivo `.env` contiene la configuración de la aplicación. Puedes crearlo
+a partir de `.env.example`.
+
+| Variable | Para qué sirve |
+|---|---|
+| `APP_PORT` | Puerto en el que escucha la API. |
+| `MONGO_URI` | Dirección de conexión y nombre de la base de datos MongoDB. |
+| `JWT_SECRET` | Clave secreta utilizada para firmar los tokens JWT. |
+
 ## Arrancar el proyecto
 
 La primera vez, crea y arranca un contenedor de MongoDB:
@@ -94,9 +105,8 @@ src/
 ├── middlewares/      # Autenticación, autorización y errores
 └── utils/            # HttpError y funciones de permisos
 __tests__/            # Tests unitarios
-postman/              # Colección de Postman
+postman/              # Carpeta para la colección de Postman
 ```
-
 ## Administrador de prueba
 
 El registro público crea siempre usuarios con el rol `user`. Para preparar
