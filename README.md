@@ -96,3 +96,18 @@ src/
 __tests__/            # Tests unitarios
 postman/              # Colección de Postman
 ```
+
+## Administrador de prueba
+
+El registro público crea siempre usuarios con el rol `user`. Para preparar
+un administrador en el entorno local:
+
+1. Registra un usuario mediante `/api/auth/register`.
+2. Con MongoDB en marcha, cambia el rol de ese usuario. Sustituye
+   `correo@ejemplo.com` por el correo con el que lo registraste:
+
+```bash
+docker exec -it mi-coleccion-mongodb mongosh mi_coleccion_videojuegos --eval 'db.users.updateOne({ email: "correo@ejemplo.com" }, { $set: { role: "admin" } })'
+```
+
+3. Inicia sesión de nuevo para obtener un token con el rol actualizado.
